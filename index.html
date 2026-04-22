@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>虚拟人物控制台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="idle">
+    <div class="scene">
+      <div class="orb orb-a" aria-hidden="true"></div>
+      <div class="orb orb-b" aria-hidden="true"></div>
+      <div class="orb orb-c" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="hud">
+        <div class="copy-block">
+          <p class="eyebrow">Virtual Person</p>
+          <h1>键盘驱动的虚拟人物舞台</h1>
+          <p class="description">
+            人物默认处于静止状态，会微笑、眨眼并保持轻微呼吸；切换到发言状态后，嘴部会持续模拟说话节奏。
+          </p>
+        </div>
+
+        <div class="status-card" aria-live="polite">
+          <span class="status-label">当前状态</span>
+          <strong class="status-title" data-mode-title>静止</strong>
+          <span class="status-desc" data-mode-desc>微笑、眨眼与轻微呼吸。</span>
+          <span class="char-name" data-char-name>雫</span>
+        </div>
+
+        <nav class="char-selector" data-char-list aria-label="角色切换">
+          <button class="char-btn active" data-char-btn="0" aria-pressed="true" title="雫">
+            <span class="char-avatar avatar-shizuku">雫</span>
+          </button>
+          <button class="char-btn" data-char-btn="1" aria-pressed="false" title="小春">
+            <span class="char-avatar avatar-koharu">春</span>
+          </button>
+          <button class="char-btn" data-char-btn="2" aria-pressed="false" title="ひじき">
+            <span class="char-avatar avatar-hijiki">猫</span>
+          </button>
+        </nav>
+
+        <footer class="legend" aria-label="键盘快捷键">
+          <div class="legend-item"><kbd>1</kbd><span>静止</span></div>
+          <div class="legend-item"><kbd>2</kbd><span>发言</span></div>
+          <div class="legend-item"><kbd>Space</kbd><span>切换状态</span></div>
+          <div class="legend-item"><kbd>←</kbd><kbd>→</kbd><span>切换角色</span></div>
+          <div class="legend-item"><kbd>F</kbd><span>切换全屏</span></div>
+          <div class="legend-item"><kbd>Esc</kbd><span>退出全屏</span></div>
+        </footer>
+      </header>
+
+      <main class="stage">
+        <div class="backplate" aria-hidden="true"></div>
+        <div class="pedestal" aria-hidden="true"></div>
+
+        <section class="avatar-wrap" aria-label="虚拟人物展示区">
+          <div class="halo halo-a" aria-hidden="true"></div>
+          <div class="halo halo-b" aria-hidden="true"></div>
+          <div class="halo halo-c" aria-hidden="true"></div>
+
+          <canvas id="l2d-canvas" aria-label="虚拟人物Live2D展示"></canvas>
+          <div class="l2d-loading" aria-live="polite">
+            <span class="l2d-spinner" aria-hidden="true"></span>
+            <p class="l2d-msg">正在加载人物模型…</p>
+            <small>请使用 Live Server 等 HTTP 服务器打开页面（不可直接用 file:// 打开）</small>
+          </div>
+        </section>
+      </main>
+
+      <div class="toast" data-toast aria-live="assertive" aria-atomic="true"></div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
